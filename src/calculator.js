@@ -36,6 +36,23 @@ function parseNumber(value) {
   return n;
 }
 
+function modulo(a, b) {
+  // returns remainder of a / b
+  if (b === 0) throw new Error('Modulo by zero');
+  return a % b;
+}
+
+function power(base, exponent) {
+  // returns base raised to exponent
+  return Math.pow(base, exponent);
+}
+
+function squareRoot(n) {
+  // returns the square root of n; error on negative input
+  if (n < 0) throw new Error('Square root of negative number');
+  return Math.sqrt(n);
+}
+
 function calculate(op, a, b) {
   switch (op) {
     case 'add':
@@ -56,6 +73,17 @@ function calculate(op, a, b) {
     case 'divide':
       if (b === 0) throw new Error('Division by zero');
       return a / b;
+    case 'mod':
+    case '%':
+      return modulo(a, b);
+    case 'pow':
+    case '^':
+    case 'power':
+      return power(a, b);
+    case 'sqrt':
+    case 'root':
+      // unary operation: ignore second argument if provided
+      return squareRoot(a);
     default:
       throw new Error(`Unknown operation: ${op}`);
   }
@@ -87,4 +115,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { calculate, parseNumber };
+module.exports = { calculate, parseNumber, modulo, power, squareRoot };

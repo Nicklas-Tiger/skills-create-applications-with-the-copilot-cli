@@ -1,4 +1,4 @@
-const { calculate, parseNumber } = require('../calculator');
+const { calculate, parseNumber, modulo, power, squareRoot } = require('../calculator');
 
 describe('Calculator basic operations', () => {
   test('addition: 2 + 3 = 5', () => {
@@ -33,5 +33,33 @@ describe('Calculator basic operations', () => {
   test('parseNumber rejects NaN', () => {
     expect(() => parseNumber('abc')).toThrow(/Invalid number/);
     expect(parseNumber('3.14')).toBeCloseTo(3.14);
+  });
+
+  // Extended operations tests (modulo, power, square root)
+  test('modulo: 5 % 2 = 1', () => {
+    expect(calculate('%', 5, 2)).toBe(1);
+    expect(calculate('mod', 5, 2)).toBe(1);
+    expect(modulo(5, 2)).toBe(1);
+  });
+
+  test('modulo by zero throws', () => {
+    expect(() => calculate('%', 5, 0)).toThrow('Modulo by zero');
+    expect(() => modulo(5, 0)).toThrow('Modulo by zero');
+  });
+
+  test('power: 2 ^ 3 = 8', () => {
+    expect(calculate('^', 2, 3)).toBe(8);
+    expect(calculate('pow', 2, 3)).toBe(8);
+    expect(power(2, 3)).toBe(8);
+  });
+
+  test('squareRoot: sqrt 16 = 4', () => {
+    expect(calculate('sqrt', 16)).toBe(4);
+    expect(squareRoot(16)).toBe(4);
+  });
+
+  test('squareRoot of negative number throws', () => {
+    expect(() => calculate('sqrt', -9)).toThrow('Square root of negative number');
+    expect(() => squareRoot(-1)).toThrow('Square root of negative number');
   });
 });
